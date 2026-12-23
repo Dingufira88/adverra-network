@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#072B47"/><stop offset=".5" stop-color="#0E7490"/><stop offset="1" stop-color="#67D5E8"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0B8AA6"/><stop offset="1" stop-color="#0A4E6B"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop stop-color="#FFE7A3"/><stop offset="1" stop-color="#FFB95C"/></radialGradient>
+</defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="880" cy="238" r="132" fill="url(#sun)"/>
+  <circle cx="880" cy="238" r="190" fill="#FFD166" opacity=".14"/>
+  <path d="M0 450c160-60 300-10 450-36s330-86 480-30 200 40 270 20v226H0z" fill="url(#sea)"/>
+  <path d="M510 472c90-38 180-32 270 10 80 28 170 26 270-8-120 60-420 84-540-2z" fill="#FFE7A3" opacity=".2"/>
+  <path d="M640 468c30-84 90-112 168-92-14 26-46 46-80 52 50 6 86 24 108 52-62 14-130 10-196-12z" fill="#0A3A4E"/>
+  <g transform="translate(744 326)"><path d="M6 136C26 82 40 36 76 0" stroke="#08303F" stroke-width="11" stroke-linecap="round"/><path d="M70 8c-52-16-80 12-92 42 36-10 64-6 92-42zM74 4c34-36 78-26 104-4-38 14-66 12-104 4zM62 20c-30-22-58-10-76 12 26 0 54 4 76-12zM78 14c30-24 60-20 84-8-30 14-52 16-84 8z" fill="#0A3A4E"/></g>
+  <g transform="translate(76 72)"><circle cx="20" cy="20" r="20" fill="none" stroke="#fff" stroke-width="4"/><circle cx="20" cy="20" r="7" fill="#FFD166"/><text x="54" y="31" fill="#fff" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="750" letter-spacing="1">orbit</text></g>
+  <text x="76" y="256" fill="#fff" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="850" letter-spacing="-3">Find your</text>
+  <text x="76" y="348" fill="#FFE7A3" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="850" letter-spacing="-3">escape.</text>
+  <text x="80" y="406" fill="#CDEFF7" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="25">Curated stays. Real stories. Unforgettable summers.</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC24B"/><stop offset=".5" stop-color="#FF7E5F"/><stop offset="1" stop-color="#E84A8A"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF4C2"/><stop offset="1" stop-color="#FFD166"/></linearGradient>
+</defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="930" cy="205" r="190" fill="url(#sun)"/>
+  <g opacity=".3" stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="1156" y1="205" x2="1178" y2="205"/><line x1="1125.7217412552832" y1="318" x2="1162.0948082142295" y2="339"/><line x1="1043" y1="400.7217412552831" x2="1054" y2="419.77430013854075"/><line x1="930" y1="431" x2="930" y2="473"/><line x1="817" y1="400.7217412552832" x2="806" y2="419.7743001385408"/><line x1="734.2782587447168" y1="318" x2="697.9051917857704" y2="339"/><line x1="704" y1="205.00000000000003" x2="682" y2="205.00000000000003"/><line x1="734.2782587447168" y1="91.99999999999997" x2="697.9051917857705" y2="70.99999999999997"/><line x1="816.9999999999999" y1="9.278258744716908" x2="805.9999999999999" y2="-9.774300138540752"/><line x1="930" y1="-21" x2="930" y2="-63"/><line x1="1043" y1="9.27825874471688" x2="1054" y2="-9.77430013854078"/><line x1="1125.7217412552832" y1="91.9999999999999" x2="1162.0948082142295" y2="70.99999999999989"/></g>
+  <path d="M0 520c180-80 350 44 540-20s420-80 660 20v110H0z" fill="#C9367E" opacity=".5"/>
+  <path d="M0 570c200-70 410 30 640-12s380-38 560 16v56H0z" fill="#9D2468" opacity=".5"/>
+  <g transform="translate(76 68)"><text x="0" y="40" fill="#fff" font-family="Georgia, serif" font-size="48" font-weight="700" letter-spacing="6">lumo</text><text x="152" y="38" fill="#fff" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">SUMMER AMBASSADORS</text></g>
+  <text x="76" y="276" fill="#fff" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="96" font-weight="850" letter-spacing="-4">A summer of</text>
+  <text x="76" y="378" fill="#4A1D3F" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="96" font-weight="850" letter-spacing="-4">glow starts here.</text>
+  <text x="80" y="444" fill="#FFF3E0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="600">Create two posts. Earn $350. Join the ambassador team.</text>
+  <g transform="translate(820 366) rotate(-10 70 90)"><rect width="150" height="206" rx="30" fill="#fff" opacity=".9"/><rect x="30" y="34" width="90" height="100" rx="20" fill="#FFC24B"/><text x="75" y="96" text-anchor="middle" fill="#7A2E5C" font-family="Georgia, serif" font-size="30" font-weight="700">lumo</text><rect x="28" y="152" width="94" height="12" rx="6" fill="#F3B8CE"/></g>
+</svg>
