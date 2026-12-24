@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { all, get, run } from '../db.js';
 import {
-  authMiddleware, requireRole, requireActive, getSettings, nowISO, dateStr, round2, wallet, generateCode, asyncRoute,
+  authMiddleware, requireRole, requireActive, getSettings, nowISO, dateStr, round2, wallet, generateCode, asyncRoute, apiOrigin,
 } from '../helpers.js';
 
 const router = Router();
@@ -15,12 +15,6 @@ function pctChange(curr, prev) {
   const c = Number(curr) || 0, p = Number(prev) || 0;
   if (p === 0) return c === 0 ? 0 : 100;
   return Math.round(((c - p) / p) * 1000) / 10;
-}
-
-function originFor(req) {
-  const configured = process.env.PUBLIC_URL || process.env.APP_URL;
-  if (configured) return configured.replace(/\/$/, '');
-  return `${req.protocol}://${req.get('host')}`;
 }
 
 function slotsFor(propertyId) {
@@ -88,7 +82,7 @@ router.get('/overview', asyncRoute(async (req, res) => {
 
 // ---------- Properties ----------
 router.get('/properties', asyncRoute(async (req, res) => {
-  res.json({ properties: propertiesWithStats(req.user.id), embedBase: originFor(req) });
+  res.json({ properties: propertiesWithStats(req.user.id), embedBase: apiOrigin(req) });
 }));
 
 router.post('/properties', asyncRoute(async (req, res) => {
@@ -124,7 +118,7 @@ router.get('/properties/:id', asyncRoute(async (req, res) => {
       ctr: stats.impressions ? round2((stats.clicks / stats.impressions) * 100) : 0,
       ecpm: stats.impressions ? round2((stats.revenue / stats.impressions) * 1000) : 0,
     },
-    slots, embedBase: originFor(req),
+    slots, embedBase: apiOrigin(req),
   });
 }));
 

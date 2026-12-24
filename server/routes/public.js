@@ -2,17 +2,13 @@ import { Router } from 'express';
 import { all, get, run } from '../db.js';
 import {
   getSettings, dateStr, nowISO, addDailyStat, addPropertyDailyStat, creditEarning, round2, round4, round6, safeJson, asyncRoute,
+  apiOrigin, appOrigin,
 } from '../helpers.js';
 
 const router = Router();
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-}
-function publicOrigin(req) {
-  const configured = process.env.PUBLIC_URL || process.env.APP_URL;
-  if (configured) return configured.replace(/\/$/, '');
-  return `${req.protocol}://${req.get('host')}`;
 }
 function absoluteAsset(url, origin) {
   if (!url) return '';
@@ -215,7 +211,7 @@ function trackEvent({ campaign, slot, property, type, req, country }) {
 }
 
 // ---------- Embeddable ad ----------
-function embedHtml({ campaign, slot, property, origin, country }) {
+function embedHtml({ campaign, slot, property, origin, app, country }) {
   const base = `${origin}/api/ads/embed/${slot.id}`;
   if (!campaign) {
     return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
@@ -224,7 +220,7 @@ function embedHtml({ campaign, slot, property, origin, country }) {
       .house:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12);right:-40px;top:-70px}
       .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#8b7bff,#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:0 0 auto}
       .t{font-weight:700;font-size:15px;line-height:1.2}.s{font-size:12px;opacity:.75;margin-top:3px}
-    </style></head><body><a class="house" href="${origin}/" target="_blank" rel="noopener"><div class="mark">A</div><div><div class="t">Your brand could be here.</div><div class="s">Premium placements on ${esc(property.name)} · Powered by Adverra</div></div></a></body></html>`;
+    </style></head><body><a class="house" href="${app}/" target="_blank" rel="noopener"><div class="mark">A</div><div><div class="t">Your brand could be here.</div><div class="s">Premium placements on ${esc(property.name)} · Powered by Adverra</div></div></a></body></html>`;
   }
   const img = absoluteAsset(campaign.creative_url, origin);
   const click = `${base}/click?c=${campaign.id}&country=${encodeURIComponent(country || '')}`;
@@ -274,10 +270,11 @@ router.get('/ads/embed/:slotId', asyncRoute(async (req, res) => {
   if (!property) return res.status(404).send('Placement not found.');
   const owner = get('SELECT status FROM users WHERE id = ?', property.user_id);
   const country = String(req.query.country || 'US').toUpperCase().slice(0, 2);
-  const origin = publicOrigin(req);
+  const origin = apiOrigin(req);
+  const app = appOrigin(req);
 
   if (property.status !== 'verified' || owner?.status !== 'active') {
-    return res.send(embedHtml({ campaign: null, slot, property, origin, country }));
+    return res.send(embedHtml({ campaign: null, slot, property, origin, app, country }));
   }
 
   // Mobile app placements can be previewed as web placements in the dashboard.
@@ -287,16 +284,16 @@ router.get('/ads/embed/:slotId', asyncRoute(async (req, res) => {
     campaign = pickCampaign({ ...property, type: 'website' }, country, today);
   }
   if (campaign) trackEvent({ campaign, slot, property, type: 'impression', req, country });
-  res.send(embedHtml({ campaign, slot, property, origin, country }));
+  res.send(embedHtml({ campaign, slot, property, origin, app, country }));
 }));
 
 router.get('/ads/embed/:slotId/click', asyncRoute(async (req, res) => {
   const slot = get('SELECT * FROM ad_slots WHERE id = ?', req.params.slotId);
   const campaign = get('SELECT * FROM campaigns WHERE id = ?', req.query.c);
-  if (!slot || !campaign) return res.redirect(302, publicOrigin(req) + '/');
+  if (!slot || !campaign) return res.redirect(302, appOrigin(req) + '/');
   const property = get('SELECT * FROM properties WHERE id = ?', slot.property_id);
   let destination = campaign.destination_url;
-  if (!validHttpUrl(destination)) destination = publicOrigin(req) + '/';
+  if (!validHttpUrl(destination)) destination = appOrigin(req) + '/';
   if (property && property.status === 'verified' && campaign.status === 'active') {
     const country = String(req.query.country || 'US').toUpperCase().slice(0, 2);
     trackEvent({ campaign, slot, property, type: 'click', req, country });

@@ -59,6 +59,8 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error: err.status ? err.message : 'Something went wrong on our side. Please try again.' });
 });
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`Adverra API is running at http://127.0.0.1:${PORT}`);
+// Cloud hosts set PORT and need the server on all interfaces; local dev stays on loopback.
+const HOST = process.env.HOST || (process.env.PORT ? '0.0.0.0' : '127.0.0.1');
+app.listen(PORT, HOST, () => {
+  console.log(`Adverra API is running at http://${HOST}:${PORT}`);
 });

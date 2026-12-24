@@ -2,7 +2,19 @@ import jwt from 'jsonwebtoken';
 import { get, all, run } from './db.js';
 
 export const JWT_SECRET = process.env.JWT_SECRET || 'adverra-local-demo-secret-change-in-production';
-export const PORT = Number(process.env.ADVERRA_PORT || 4000);
+export const PORT = Number(process.env.PORT || process.env.ADVERRA_PORT || 4000);
+
+// Origin of the API (embed snippets, click tracking, ad assets).
+export function apiOrigin(req) {
+  const configured = String(process.env.API_URL || '').replace(/\/+$/, '');
+  return configured || `${req.protocol}://${req.get('host')}`;
+}
+
+// Origin of the web app (public site links and redirects).
+export function appOrigin(req) {
+  const configured = String(process.env.PUBLIC_URL || process.env.APP_URL || '').replace(/\/+$/, '');
+  return configured || apiOrigin(req);
+}
 
 export function signToken(user) {
   return jwt.sign({ id: user.id, role: user.role }, JWT_SECRET, { expiresIn: '7d' });

@@ -1,4 +1,7 @@
 const TOKEN_KEY = 'adverra_token';
+// Set VITE_API_URL at build time when the API runs on a different host.
+const API_BASE = String(import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+export const apiBaseUrl = API_BASE;
 
 export function getToken(): string | null {
   try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
@@ -29,7 +32,7 @@ async function request(path: string, options: Options = {}): Promise<any> {
   if (token && options.auth !== false) headers.Authorization = `Bearer ${token}`;
   let res: Response;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${API_BASE}/api${path}`, {
       method: options.method || 'GET',
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
