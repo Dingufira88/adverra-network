@@ -152,7 +152,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
           </div>
         )}
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
-        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:px-6">{footer}</div>}
+        {footer &&         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 bg-slate-50 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pb-4">{footer}</div>}
       </div>
     </div>,
     document.body
@@ -195,20 +195,20 @@ export function StatCard({ label, value, icon: Icon, tone = 'brand', delta, hint
 }) {
   if (loading) {
     return (
-      <div className="card p-5">
-        <div className="flex items-center justify-between"><div className="skeleton h-3.5 w-24 rounded-full" /><div className="skeleton h-9 w-9 rounded-xl" /></div>
-        <div className="skeleton mt-4 h-8 w-32 rounded-lg" /><div className="skeleton mt-3 h-3 w-36 rounded-full" />
+      <div className="card p-4 sm:p-5">
+        <div className="flex items-center justify-between"><div className="skeleton h-3.5 w-20 rounded-full sm:w-24" /><div className="skeleton h-8 w-8 rounded-xl sm:h-9 sm:w-9" /></div>
+        <div className="skeleton mt-4 h-7 w-24 rounded-lg sm:h-8 sm:w-32" /><div className="skeleton mt-3 h-3 w-full max-w-32 rounded-full sm:max-w-36" />
       </div>
     );
   }
   return (
-    <div className="card group p-5 transition-shadow hover:shadow-[0_16px_40px_-24px_rgba(16,18,40,.28)]">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-[12.5px] font-semibold text-slate-500">{label}</p>
-        {Icon && <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105', statTones[tone])}><Icon className="h-[18px] w-[18px]" /></span>}
+    <div className="card group p-4 transition-shadow hover:shadow-[0_16px_40px_-24px_rgba(16,18,40,.28)] sm:p-5">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <p className="text-[11.5px] font-semibold leading-snug text-slate-500 sm:text-[12.5px]">{label}</p>
+        {Icon && <span className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105 sm:h-9 sm:w-9', statTones[tone])}><Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" /></span>}
       </div>
-      <p className="mt-3 font-display text-[28px] font-extrabold leading-none tracking-tight text-ink-900">{value}</p>
-      <div className="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-slate-500">
+      <p className="mt-2.5 break-words font-display text-[20px] font-extrabold leading-none tracking-tight text-ink-900 sm:mt-3 sm:text-[28px]">{value}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500 sm:mt-3.5 sm:text-[11.5px]">
         {delta !== undefined && delta !== null && (
           <span className={cn('inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-bold',
             delta > 0 ? 'bg-emerald-50 text-emerald-600' : delta < 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-500')}>
@@ -226,12 +226,12 @@ export function StatCard({ label, value, icon: Icon, tone = 'brand', delta, hint
 /* ------------------------------ Page utilities ----------------------------- */
 export function PageHeader({ title, subtitle, actions, className }: { title: string; subtitle?: string; actions?: ReactNode; className?: string }) {
   return (
-    <div className={cn('mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end', className)}>
+    <div className={cn('mb-5 flex flex-col justify-between gap-3.5 sm:mb-6 sm:flex-row sm:items-end sm:gap-4', className)}>
       <div className="min-w-0">
-        <h1 className="font-display text-[26px] font-extrabold tracking-tight text-ink-900 sm:text-[30px]">{title}</h1>
-        {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-500">{subtitle}</p>}
+        <h1 className="font-display text-[24px] font-extrabold tracking-tight text-ink-900 sm:text-[30px]">{title}</h1>
+        {subtitle && <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-slate-500 sm:text-sm">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 [&>*]:max-w-full">{actions}</div>}
     </div>
   );
 }

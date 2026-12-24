@@ -42,7 +42,7 @@ export default function AdminOverview() {
     return (
       <div>
         <PageHeader title="Network overview" subtitle="A live view of delivery, revenue and the health of the Adverra network." />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
         <div className="mt-5 grid gap-5 lg:grid-cols-12">
           <div className="card skeleton h-[360px] lg:col-span-8" /><div className="card skeleton h-[360px] lg:col-span-4" />
         </div>
@@ -67,7 +67,7 @@ export default function AdminOverview() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Ad spend delivered" value={money(totals.delivered, 0)} icon={Wallet} tone="brand" delta={deltas.spend} hint={`${money(totals.partnerEarnings, 0)} to partners`} />
         <StatCard label="Platform revenue" value={money(totals.platformRevenue, 0)} icon={TrendingUp} tone="mint" hint={`${takeRate}% of delivered spend after partner shares`} />
         <StatCard label="Impressions delivered" value={compact(totals.impressions)} icon={Eye} tone="sky" delta={deltas.impressions} hint={`${totals.avgCtr}% avg CTR`} />

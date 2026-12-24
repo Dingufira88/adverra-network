@@ -66,7 +66,7 @@ export default function AdminFinance() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Delivered ad spend" value={money(totals.delivered, 0)} icon={TrendingUp} tone="brand" hint="Recognized when ads are delivered or deals approved" />
         <StatCard label="Platform revenue" value={money(totals.platformRevenue, 0)} icon={Wallet} tone="mint" hint={`${100 - partnerSharePct}% of delivered spend retained`} />
         <StatCard label="Collected from advertisers" value={money(totals.collected, 0)} icon={FileText} tone="sky" hint={`${money(totals.outstanding, 0)} still due on pending campaigns`} />

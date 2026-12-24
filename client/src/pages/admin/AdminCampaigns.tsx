@@ -79,7 +79,7 @@ export default function AdminCampaigns() {
         actions={<Button variant="secondary" loading={refreshing} onClick={() => load(true)} icon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>}
       />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="All campaigns" value={counts.all || 0} icon={Megaphone} tone="brand" hint={`${counts.active || 0} live · ${counts.paused || 0} paused`} />
         <StatCard label="Awaiting review" value={counts.pending_review || 0} icon={Eye} tone="amber" hint="New submissions from advertisers" />
         <StatCard label="Completed" value={counts.completed || 0} icon={Check} tone="mint" hint="Budgets delivered in full" />

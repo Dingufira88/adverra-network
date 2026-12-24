@@ -49,7 +49,7 @@ export default function AdvertiserBilling() {
     <div>
       <PageHeader title="Billing & invoices" subtitle="Every campaign invoice, payment status and your default payment method." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total paid" value={money(summary.paid)} icon={Wallet} tone="mint" hint="Campaign budgets charged to your card" />
         <StatCard label="Outstanding" value={money(summary.due)} icon={FileText} tone="amber" hint="Due once pending campaigns are approved" />
         <StatCard label="Voided invoices" value={money(summary.voided)} icon={Receipt} tone="slate" hint="From rejected, cancelled or draft campaigns" />

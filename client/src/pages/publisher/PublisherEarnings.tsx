@@ -51,7 +51,7 @@ export default function PublisherEarnings() {
     return (
       <div>
         <PageHeader title="Earnings & payouts" subtitle="Track your ad revenue share and withdraw your available balance." />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
         <div className="card skeleton mt-5 h-[380px]" />
       </div>
     );
@@ -64,7 +64,7 @@ export default function PublisherEarnings() {
     <div>
       <PageHeader title="Earnings & payouts" subtitle="Track your ad revenue share and withdraw your available balance. Payouts are processed by the Adverra team." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Available balance" value={money(wallet.available)} icon={Wallet} tone="mint" hint={`Minimum withdrawal ${money(min_withdrawal, 0)}`} />
         <StatCard label="Total earned" value={money(wallet.totalEarned)} icon={Banknote} tone="brand" hint={`You keep ${publisher_share}% of billable ad delivery`} />
         <StatCard label="Pending payout" value={money(wallet.pendingPayout)} icon={Clock} tone="amber" hint="Requests waiting for admin approval" />

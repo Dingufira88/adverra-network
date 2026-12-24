@@ -101,7 +101,7 @@ export default function AdminFraud() {
         actions={<Button variant="secondary" loading={refreshing} onClick={() => load(true)} icon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>}
       />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Open alerts" value={stats.open} icon={ShieldAlert} tone="rose" hint={`${counts.active} active including investigations`} />
         <StatCard label="High severity" value={stats.high} icon={AlertTriangle} tone="amber" hint="Needs attention first" />
         <StatCard label="Investigating" value={stats.investigating} icon={Eye} tone="brand" hint="Alerts being reviewed by the team" />
@@ -113,7 +113,7 @@ export default function AdminFraud() {
           <h2 className="font-display text-[17px] font-bold text-ink-900">Always-on protection rules</h2>
           <p className="mt-1 text-[12.5px] text-slate-500">These limits run on every ad request and click. Change them in Settings.</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {rules.map((r: any) => {
             const Icon = RULE_ICONS[r.key] || ShieldCheck;
             return (

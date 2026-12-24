@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useAuth, roleLabel, type Role } from '../lib/auth';
 import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 import { Avatar, cn } from './ui';
 
 interface NavItem { label: string; to: string; icon: LucideIcon; end?: boolean }
@@ -138,19 +139,20 @@ export default function AppShell() {
       </aside>
 
       <div className="flex min-h-screen flex-col lg:pl-[266px]">
-        <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between gap-3 border-b border-slate-200/70 bg-white/85 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between gap-2 border-b border-slate-200/70 bg-white/85 px-3 backdrop-blur-xl sm:h-[68px] sm:gap-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button onClick={() => setOpen(true)} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 lg:hidden" aria-label="Open navigation"><Menu className="h-[18px] w-[18px]" /></button>
             <div className="min-w-0">
-              <p className="truncate font-display text-[16px] font-bold text-ink-900">{current?.label || 'Workspace'}</p>
+              <p className="truncate font-display text-[15px] font-bold text-ink-900 sm:text-[16px]">{current?.label || 'Workspace'}</p>
               <p className="hidden truncate text-[11.5px] text-slate-400 sm:block">{roleLabel(role)} · Adverra network</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11.5px] font-semibold text-slate-600 sm:inline-flex">
+          <div className="flex items-center gap-1.5 sm:gap-3">
+            <span className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11.5px] font-semibold text-slate-600 md:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot" /> Live network
             </span>
-            <NavLink to={supportPath} title="Help & support" className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:text-slate-900"><LifeBuoy className="h-[17px] w-[17px]" /></NavLink>
+            <ThemeToggle />
+            <NavLink to={supportPath} title="Help & support" aria-label="Help & support" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:text-slate-900"><LifeBuoy className="h-[17px] w-[17px]" /></NavLink>
             <div className="hidden items-center gap-2.5 rounded-xl border border-slate-200 bg-white py-1.5 pl-1.5 pr-3 md:flex">
               <Avatar name={user?.name} color={user?.avatar_color} size="sm" className="ring-0" />
               <div className="leading-tight">
@@ -158,11 +160,11 @@ export default function AppShell() {
                 <p className="text-[10.5px] text-slate-400">{user?.profile?.company_name || roleLabel(role)}</p>
               </div>
             </div>
-            <button onClick={handleLogout} title="Sign out" className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"><LogOut className="h-[17px] w-[17px]" /></button>
+            <button onClick={handleLogout} title="Sign out" aria-label="Sign out" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"><LogOut className="h-[17px] w-[17px]" /></button>
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
           <div className="mx-auto w-full max-w-[1440px]">
             <Outlet />
           </div>

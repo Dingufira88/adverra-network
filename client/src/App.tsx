@@ -4,8 +4,10 @@ import { Toaster } from 'sonner';
 import { Compass } from 'lucide-react';
 import AppShell from './components/AppShell';
 import Logo from './components/Logo';
+import ThemeToggle from './components/ThemeToggle';
 import { Button, PageLoader } from './components/ui';
 import { useAuth, roleHome, type Role } from './lib/auth';
+import { useTheme } from './lib/theme';
 
 import Landing from './pages/Landing';
 import LoginPage from './pages/Login';
@@ -81,6 +83,7 @@ function NotFound() {
   const { user } = useAuth();
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#f5f6fb] px-5 py-12">
+      <div className="absolute right-4 top-4 z-10"><ThemeToggle /></div>
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
       <div className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-brand-200/50 blur-[100px]" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-pink-200/50 blur-[100px]" />
@@ -102,9 +105,10 @@ function NotFound() {
 }
 
 export default function App() {
+  const { theme } = useTheme();
   return (
     <>
-      <Toaster position="top-right" richColors closeButton toastOptions={{ duration: 4200 }} />
+      <Toaster theme={theme} position="top-right" richColors closeButton toastOptions={{ duration: 4200 }} />
       <ScrollToTop />
       <Routes>
         {/* Public */}

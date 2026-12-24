@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -32,15 +34,89 @@
   --shadow-glow: 0 10px 28px -10px rgba(91, 75, 245, 0.6);
 }
 
+:root {
+  --app-bg: #f5f6fb;
+  --chart-grid: #eef0f6;
+  --chart-cursor: #d7daea;
+  --chart-tick: #8a91a8;
+  --chart-dot-stroke: #ffffff;
+}
+
+/* ------------------------------- Dark theme ------------------------------- */
+/* The theme class lives on <html>. Neutral and pastel color tokens flip, so
+   every existing Tailwind utility and component picks up the dark palette. */
+.dark {
+  color-scheme: dark;
+  --app-bg: #0b0d1b;
+  --chart-grid: #252b47;
+  --chart-cursor: #3d466a;
+  --chart-tick: #8590b0;
+  --chart-dot-stroke: #15182d;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -20px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 30px 70px -24px rgba(0, 0, 0, 0.75);
+
+  /* Neutral scale: backgrounds become deep surfaces, text becomes light. */
+  --color-slate-50: #181c32;
+  --color-slate-100: #20253f;
+  --color-slate-200: #2b3152;
+  --color-slate-300: #3c4468;
+  --color-slate-400: #7e8aaa;
+  --color-slate-500: #96a1c1;
+  --color-slate-600: #b1bbd7;
+  --color-slate-700: #cbd3e9;
+  --color-slate-800: #e0e6f5;
+  --color-slate-900: #f1f4fc;
+  --color-slate-950: #ffffff;
+
+  /* Soft pastel surfaces turn into deep color tints. */
+  --color-brand-50: #1c1a3f;
+  --color-brand-100: #252253;
+  --color-brand-200: #34306e;
+  --color-emerald-50: #102823;
+  --color-emerald-100: #14332b;
+  --color-emerald-200: #1d4a3d;
+  --color-amber-50: #2a2112;
+  --color-amber-100: #382b15;
+  --color-amber-200: #4d3a1b;
+  --color-rose-50: #2d1620;
+  --color-rose-100: #3b1b28;
+  --color-rose-200: #54263a;
+  --color-pink-50: #2c1829;
+  --color-pink-100: #3b1f36;
+  --color-pink-200: #522b4a;
+  --color-sky-50: #102436;
+  --color-sky-100: #142f47;
+  --color-sky-200: #1c405f;
+  --color-violet-50: #201b3f;
+  --color-violet-100: #2a2352;
+  --color-violet-200: #3a3170;
+  --color-indigo-50: #191d42;
+  --color-indigo-100: #212654;
+  --color-indigo-200: #2f3674;
+  --color-teal-50: #102826;
+  --color-teal-100: #14332f;
+  --color-teal-200: #1c4a44;
+  --color-mint-50: #102823;
+  --color-mint-100: #14332b;
+  --color-blue-50: #11223d;
+  --color-red-50: #2d1618;
+  --color-yellow-50: #2a2410;
+}
+
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background-color: var(--app-bg); -webkit-text-size-adjust: 100%; }
   body {
-    @apply bg-[#f5f6fb] text-slate-900 font-sans antialiased;
+    @apply text-slate-900 font-sans antialiased;
+    background-color: var(--app-bg);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-tap-highlight-color: transparent;
   }
   h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.025em; }
   button, a, input, select, textarea { outline: none; }
+  button, [role="button"], select { touch-action: manipulation; }
   ::selection { background: #d6ceff; color: #28226f; }
+  .dark ::selection { background: #3a2f8f; color: #ffffff; }
 }
 
 @layer components {
@@ -57,7 +133,7 @@
   .label {
     @apply mb-1.5 block text-[12.5px] font-semibold text-slate-700;
   }
-  .table-wrap { @apply overflow-x-auto; }
+  .table-wrap { @apply overflow-x-auto; -webkit-overflow-scrolling: touch; }
   .table-base { @apply w-full min-w-[720px] border-collapse text-left text-sm; }
   .table-base thead th { @apply border-b border-slate-200/80 bg-slate-50/60 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 whitespace-nowrap; }
   .table-base tbody td { @apply border-b border-slate-100 px-5 py-3.5 align-middle text-slate-700; }
@@ -66,11 +142,107 @@
   .section-label { @apply text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400; }
 }
 
+/* Dark overrides for component classes and hard-coded light surfaces. */
+.dark .card {
+  background-color: #15182d;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -20px rgba(0, 0, 0, 0.6);
+}
+.dark .card.bg-ink-900 { background-color: var(--color-ink-900); }
+.dark .field {
+  background-color: #101425;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f1f4fc;
+}
+.dark .field::placeholder { color: #6f7a99; }
+.dark .field:focus { border-color: var(--color-brand-400); }
+.dark .field:disabled { background-color: #15182d; color: #96a1c1; }
+.dark select.field option { background-color: #15182d; color: #f1f4fc; }
+.dark .label { color: #cbd3e9; }
+.dark .section-label { color: #7e8aaa; }
+.dark .table-base thead th {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #8e98b5;
+}
+.dark .table-base tbody td { border-color: rgba(255, 255, 255, 0.06); color: #cbd3e9; }
+.dark .table-base tbody tr:hover { background-color: rgba(255, 255, 255, 0.03); }
+
+/* Surfaces */
+.landing-root { background-color: #ffffff; }
+.dark .landing-root { background-color: var(--app-bg); }
+.dark .bg-\[\#f5f6fb\] { background-color: var(--app-bg); }
+.dark .bg-\[\#f7f7fc\] { background-color: #101326; }
+.dark .bg-\[\#fafafe\] { background-color: var(--app-bg); }
+
+.dark .bg-white { background-color: #15182d; }
+.dark .bg-white\/70 { background-color: color-mix(in oklab, #15182d 78%, transparent); }
+.dark .bg-white\/80 { background-color: color-mix(in oklab, #15182d 86%, transparent); }
+.dark .bg-white\/85 { background-color: color-mix(in oklab, #15182d 88%, transparent); }
+.dark .bg-white\/95 { background-color: color-mix(in oklab, #15182d 96%, transparent); }
+
+.dark .border-white\/70, .dark .border-white\/80 { border-color: rgba(255, 255, 255, 0.12); }
+.dark .ring-white { --tw-ring-color: var(--app-bg); }
+.dark .ring-white\/70 { --tw-ring-color: rgba(255, 255, 255, 0.14); }
+
+/* Text: titles, muted shades and dark-sidebar helpers */
+.dark .text-ink-900, .dark .hover\:text-ink-900:hover { color: #f1f4fc; }
+.dark .text-slate-300 { color: #b5bfdb; }
+.dark .text-slate-200 { color: #d6dcf0; }
+.dark .group:hover .group-hover\:text-slate-200 { color: #e2e8f0; }
+.dark .hover\:text-slate-900:hover, .dark .hover\:text-slate-800:hover { color: #f1f4fc; }
+.dark .hover\:text-slate-700:hover { color: #dfe4f3; }
+.dark .hover\:text-slate-600:hover { color: #cbd3e9; }
+
+/* Colored links, labels and soft-tint text */
+.dark .text-brand-500, .dark .text-brand-600, .dark .hover\:text-brand-500:hover, .dark .hover\:text-brand-600:hover { color: #b3a7ff; }
+.dark .text-brand-700, .dark .hover\:text-brand-700:hover { color: #c8bfff; }
+.dark .text-brand-800 { color: #ddd7ff; }
+.dark .text-brand-900 { color: #ece9ff; }
+.dark .text-emerald-500, .dark .text-emerald-600 { color: #34d399; }
+.dark .text-emerald-700 { color: #6ee7b7; }
+.dark .text-emerald-800 { color: #a7f3d0; }
+.dark .text-amber-500, .dark .text-amber-600 { color: #fbbf24; }
+.dark .text-amber-700 { color: #fcd34d; }
+.dark .text-amber-800 { color: #fde68a; }
+.dark .text-amber-900 { color: #fef3c7; }
+.dark .text-rose-500, .dark .text-rose-600, .dark .hover\:text-rose-600:hover { color: #fb7185; }
+.dark .text-rose-700 { color: #fda4af; }
+.dark .text-rose-800 { color: #fecdd3; }
+.dark .text-pink-600 { color: #f472b6; }
+.dark .text-pink-700 { color: #f9a8d4; }
+.dark .text-pink-800 { color: #fbcfe8; }
+.dark .text-sky-600 { color: #38bdf8; }
+.dark .text-sky-700 { color: #7dd3fc; }
+.dark .text-sky-800 { color: #bae6fd; }
+.dark .text-violet-600 { color: #a78bfa; }
+.dark .text-violet-700 { color: #c4b5fd; }
+.dark .text-indigo-600 { color: #818cf8; }
+.dark .text-indigo-700 { color: #a5b4fc; }
+.dark .text-teal-700 { color: #5eead4; }
+.dark .text-blue-600 { color: #60a5fa; }
+.dark .text-red-600 { color: #f87171; }
+.dark .text-yellow-600 { color: #facc15; }
+
+/* Landing audience cards */
+.aud-card-advertiser { background-image: linear-gradient(to bottom, #efeaff, #f8f6ff); }
+.aud-card-creator { background-image: linear-gradient(to bottom, #fff0e8, #fff8f3); }
+.aud-card-publisher { background-image: linear-gradient(to bottom, #e7faf5, #f4fdfa); }
+.dark .aud-card-advertiser { background-image: linear-gradient(to bottom, #1d1b45, #14162c); }
+.dark .aud-card-creator { background-image: linear-gradient(to bottom, #2c1a27, #181524); }
+.dark .aud-card-publisher { background-image: linear-gradient(to bottom, #10262b, #111b2a); }
+
+/* White call-to-action button on the vivid gradient banner stays white in both themes. */
+.cta-white-btn, .dark .cta-white-btn { background-color: #ffffff !important; color: #3c2fb8 !important; }
+.cta-white-btn:hover, .dark .cta-white-btn:hover { background-color: #f1efff !important; }
+
 /* Custom scrollbars */
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd0e0; border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: #a9b0c7; border: 2px solid transparent; background-clip: content-box; }
+.dark ::-webkit-scrollbar-thumb { background: #3c4468; border: 2px solid transparent; background-clip: content-box; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #4c5680; border: 2px solid transparent; background-clip: content-box; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
@@ -80,6 +252,10 @@
     linear-gradient(to bottom, rgba(17, 19, 38, 0.055) 1px, transparent 1px);
   background-size: 44px 44px;
 }
+.dark .bg-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
 .bg-grid-dark {
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
@@ -87,6 +263,12 @@
 }
 .text-gradient {
   background: linear-gradient(100deg, #5b4bf5 0%, #8b5cf6 45%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-gradient {
+  background: linear-gradient(100deg, #a99cff 0%, #c4b5fd 45%, #f9a8d4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -122,6 +304,7 @@
   overflow: hidden;
   background: #e9ecf4;
 }
+.dark .skeleton { background: #232843; }
 .skeleton::after {
   content: '';
   position: absolute;
@@ -130,8 +313,23 @@
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
   animation: shimmer 1.4s infinite;
 }
+.dark .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent); }
 
 /* Recharts polish */
-.recharts-cartesian-axis-tick text { fill: #8a91a8; font-size: 11.5px; }
+.recharts-cartesian-axis-tick text { fill: var(--chart-tick); font-size: 11.5px; }
 .recharts-default-tooltip { border-radius: 14px !important; }
 .recharts-surface:focus { outline: none; }
+
+/* Mobile polish */
+@media (max-width: 639px) {
+  /* 16px stops iOS Safari from zooming in when a field receives focus. */
+  input, select, textarea { font-size: 16px; }
+  .field { font-size: 16px; }
+  .animate-floaty, .animate-floaty-slow { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-floaty, .animate-floaty-slow, .animate-fade-up, .animate-pulse-dot, .skeleton::after { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

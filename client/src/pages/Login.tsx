@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
 import { toast } from 'sonner';
 import Logo from '../components/Logo';
+import ThemeToggle from '../components/ThemeToggle';
 import { Button, Spinner } from '../components/ui';
 import { useAuth, roleHome, roleLabel, type Role } from '../lib/auth';
 
@@ -55,10 +56,13 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen bg-white lg:grid-cols-[1.04fr_0.96fr]">
       {/* Form side */}
-      <div className="flex min-h-screen flex-col px-5 py-7 sm:px-10 lg:px-14">
-        <Link to="/" className="w-fit"><Logo /></Link>
-        <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col justify-center py-10">
-          <h1 className="font-display text-[32px] font-extrabold tracking-tight text-ink-900">Welcome back.</h1>
+      <div className="flex min-h-screen flex-col px-4 py-6 sm:px-10 sm:py-7 lg:px-14">
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/" className="w-fit"><Logo /></Link>
+          <ThemeToggle />
+        </div>
+        <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col justify-center py-8 sm:py-10">
+          <h1 className="font-display text-[28px] font-extrabold tracking-tight text-ink-900 sm:text-[32px]">Welcome back.</h1>
           <p className="mt-2 text-[14px] leading-relaxed text-slate-500">Sign in to your workspace and pick up where you left off.</p>
 
           <div className="mt-7">

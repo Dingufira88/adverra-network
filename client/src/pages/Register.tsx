@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Check, Eye, EyeOff, Globe, Handshake, Lock, Mail, Megaphone, Sparkles, User } from 'lucide-react';
 import { toast } from 'sonner';
 import Logo from '../components/Logo';
+import ThemeToggle from '../components/ThemeToggle';
 import { Button, cn } from '../components/ui';
 import { useAuth, roleHome, type Role } from '../lib/auth';
 import { INTERESTS } from '../lib/utils';
@@ -61,27 +62,31 @@ export default function RegisterPage() {
 
   return (
     <div className="grid min-h-screen bg-white lg:grid-cols-[1.06fr_0.94fr]">
-      <div className="flex min-h-screen flex-col px-5 py-7 sm:px-10 lg:px-14">
-        <div className="flex items-center justify-between">
+      <div className="flex min-h-screen flex-col px-4 py-6 sm:px-10 sm:py-7 lg:px-14">
+        <div className="flex items-center justify-between gap-3">
           <Link to="/" className="w-fit"><Logo /></Link>
-          <Link to="/login" className="text-[13px] font-semibold text-slate-500 transition hover:text-brand-600">Already have an account? <span className="text-brand-600">Log in</span></Link>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link to="/login" className="hidden text-[13px] font-semibold text-slate-500 transition hover:text-brand-600 sm:inline">Already have an account? <span className="text-brand-600">Log in</span></Link>
+            <Link to="/login" className="text-[13px] font-semibold text-brand-600 sm:hidden">Log in</Link>
+            <ThemeToggle />
+          </div>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[500px] flex-1 flex-col justify-center py-8">
-          <h1 className="font-display text-[32px] font-extrabold tracking-tight text-ink-900">Create your Adverra account.</h1>
-          <p className="mt-2 text-[14px] leading-relaxed text-slate-500">Choose how you want to grow. New accounts are reviewed by our team before activation.</p>
+        <div className="mx-auto flex w-full max-w-[500px] flex-1 flex-col justify-center py-7 sm:py-8">
+          <h1 className="font-display text-[27px] font-extrabold tracking-tight text-ink-900 sm:text-[32px]">Create your Adverra account.</h1>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-slate-500 sm:text-[14px]">Choose how you want to grow. New accounts are reviewed by our team before activation.</p>
 
-          <div className="mt-6 grid grid-cols-3 gap-2.5">
+          <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-2.5">
             {ROLES.map((r) => (
               <button
                 key={r.value}
                 type="button"
                 onClick={() => setRole(r.value)}
-                className={cn('rounded-2xl border p-3 text-left transition-all', role === r.value ? 'border-brand-400 bg-brand-50/60 ring-4 ring-brand-500/10' : 'border-slate-200 bg-white hover:border-slate-300')}
+                className={cn('rounded-2xl border p-2.5 text-left transition-all sm:p-3', role === r.value ? 'border-brand-400 bg-brand-50/60 ring-4 ring-brand-500/10' : 'border-slate-200 bg-white hover:border-slate-300')}
               >
                 <span className={cn('grid h-8 w-8 place-items-center rounded-[10px]', r.color)}><r.icon className="h-4 w-4" /></span>
-                <span className="mt-2 block text-[12.5px] font-bold text-ink-900">{r.label}</span>
-                <span className="mt-0.5 block text-[10.5px] leading-snug text-slate-500">{r.desc}</span>
+                <span className="mt-2 block text-[12px] font-bold text-ink-900 sm:text-[12.5px]">{r.label}</span>
+                <span className="mt-0.5 block text-[10px] leading-snug text-slate-500 sm:text-[10.5px]">{r.desc}</span>
               </button>
             ))}
           </div>

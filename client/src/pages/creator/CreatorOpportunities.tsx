@@ -96,9 +96,9 @@ export default function CreatorOpportunities() {
                     <span className="inline-flex items-center gap-1"><Users className="h-3.5 w-3.5" /> {o.spots_left} of {o.creator_slots} {o.spots_left === 1 ? 'spot' : 'spots'} left</span>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                  <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div><p className="text-[11.5px] text-slate-500">Deal fee {money(o.deal_value, 0)} · you keep {Math.round((o.your_share / o.deal_value) * 100)}%</p><p className="text-[10.5px] text-slate-400">Paid after the brand approves your content · ends {formatDate(o.end_date, { month: 'short', day: 'numeric' })}</p></div>
-                    <Button onClick={() => openApply(o)} icon={<Send className="h-3.5 w-3.5" />}>Apply now</Button>
+                    <Button className="w-full sm:w-auto" onClick={() => openApply(o)} icon={<Send className="h-3.5 w-3.5" />}>Apply now</Button>
                   </div>
                 </div>
               </div>

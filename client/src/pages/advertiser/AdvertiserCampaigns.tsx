@@ -72,7 +72,7 @@ export default function AdvertiserCampaigns() {
         }
       />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Active campaigns" value={totals.active} icon={Megaphone} tone="brand" hint={`${totals.pending} waiting for review`} />
         <StatCard label="Total budget" value={money(totals.budget, 0)} icon={Plus} tone="sky" hint="Across live and paused campaigns" />
         <StatCard label="Total spend" value={money(totals.spend)} icon={Play} tone="mint" hint={totals.budget ? `${Math.round((totals.spend / totals.budget) * 100)}% of budget used` : 'No budget yet'} />

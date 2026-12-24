@@ -56,13 +56,13 @@ export function AreaTrend({ data, series, xKey = 'date', height = 280, showLegen
                 </linearGradient>
               ))}
             </defs>
-            <CartesianGrid strokeDasharray="4 6" stroke="#eef0f6" vertical={false} />
+            <CartesianGrid strokeDasharray="4 6" stroke="var(--chart-grid)" vertical={false} />
             <XAxis dataKey={xKey} tickFormatter={(v) => shortDate(v)} tickLine={false} axisLine={false} minTickGap={34} dy={8} />
             <YAxis tickFormatter={(v) => axisValue(v, yKind)} tickLine={false} axisLine={false} width={54} />
-            <Tooltip content={<TrendTooltip series={series} />} cursor={{ stroke: '#d7daea', strokeWidth: 1, strokeDasharray: '4 4' }} />
+            <Tooltip content={<TrendTooltip series={series} />} cursor={{ stroke: 'var(--chart-cursor)', strokeWidth: 1, strokeDasharray: '4 4' }} />
             {series.map((s, i) => (
               <Area key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color} strokeWidth={2.4} fill={`url(#${uid}-${s.key})`}
-                dot={false} activeDot={{ r: 4.5, strokeWidth: 2.5, stroke: '#fff', fill: s.color }} animationDuration={700 + i * 120} />
+                dot={false} activeDot={{ r: 4.5, strokeWidth: 2.5, stroke: 'var(--chart-dot-stroke)', fill: s.color }} animationDuration={700 + i * 120} />
             ))}
           </AreaChart>
         </ResponsiveContainer>

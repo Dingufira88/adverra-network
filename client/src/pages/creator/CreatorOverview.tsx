@@ -25,7 +25,7 @@ export default function CreatorOverview() {
     return (
       <div>
         <PageHeader title="Creator overview" subtitle="Loading your accounts, brand deals and earnings…" />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
         <div className="mt-5 grid gap-5 lg:grid-cols-12"><div className="card skeleton h-[340px] lg:col-span-8" /><div className="card skeleton h-[340px] lg:col-span-4" /></div>
       </div>
     );
@@ -48,16 +48,16 @@ export default function CreatorOverview() {
       />
 
       {needsContent.length > 0 && (
-        <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-pink-200/80 bg-gradient-to-r from-pink-50 via-white to-brand-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-pink-200/80 bg-gradient-to-r from-pink-50 via-slate-50 to-brand-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-start gap-3.5">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-pink-600 shadow-sm"><Sparkles className="h-5 w-5" /></span>
             <div><p className="font-display text-[15.5px] font-bold text-ink-900">{needsContent.length === 1 ? 'A brand is waiting for your content.' : `${needsContent.length} brands are waiting for your content.`}</p><p className="mt-1 text-[12.5px] leading-relaxed text-slate-600">You have accepted {needsContent.length === 1 ? 'a deal' : 'deals'} for {needsContent[0].campaign_name}{needsContent.length > 1 ? ` and ${needsContent.length - 1} more` : ''}. Publish your post, then submit the link to get paid.</p></div>
           </div>
-          <Link to="/creator/sponsorships"><Button icon={<ArrowRight className="h-4 w-4" />}><span className="flex-row-reverse">Submit content</span></Button></Link>
+          <Link to="/creator/sponsorships" className="w-full sm:w-auto"><Button className="w-full sm:w-auto" icon={<ArrowRight className="h-4 w-4" />}><span className="flex-row-reverse">Submit content</span></Button></Link>
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total followers" value={compact(kpis.totalFollowers)} icon={Users} tone="pink" hint={`${kpis.connectedAccounts} verified · ${kpis.pendingAccounts} pending review`} />
         <StatCard label="Avg. engagement" value={pct(kpis.avgEngagement, 1)} icon={TrendingUp} tone="amber" hint="Across verified social accounts" />
         <StatCard label="Total earned" value={money(kpis.totalEarned)} icon={Wallet} tone="mint" hint={`${money(kpis.available)} available to withdraw`} />

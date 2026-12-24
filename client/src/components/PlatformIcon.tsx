@@ -8,7 +8,7 @@ const MAP: Record<string, { icon: LucideIcon; bg: string }> = {
   facebook: { icon: MessageCircle, bg: 'bg-blue-50 text-blue-600' },
   instagram: { icon: Camera, bg: 'bg-pink-50 text-pink-600' },
   youtube: { icon: Play, bg: 'bg-red-50 text-red-600' },
-  tiktok: { icon: Music2, bg: 'bg-slate-900 text-white' },
+  tiktok: { icon: Music2, bg: 'bg-ink-900 text-white' },
   x: { icon: AtSign, bg: 'bg-slate-100 text-slate-800' },
   snapchat: { icon: Ghost, bg: 'bg-yellow-50 text-yellow-600' },
   other: { icon: Link2, bg: 'bg-violet-50 text-violet-600' },

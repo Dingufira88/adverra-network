@@ -69,14 +69,14 @@ export default function AdvertiserSponsorships() {
         actions={<Link to="/advertiser/campaigns/new"><Button icon={<Plus className="h-4 w-4" />}>New creator campaign</Button></Link>}
       />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="New applications" value={summary.applications} icon={UserCheck} tone="amber" hint="Creators waiting for a decision" />
         <StatCard label="Content to review" value={summary.contentReviews} icon={MessageSquare} tone="sky" hint="Submitted links ready for approval" />
         <StatCard label="Deals in progress" value={summary.active} icon={Clock} tone="brand" hint="Accepted creators working on content" />
         <StatCard label="Approved deals" value={summary.approved} icon={Check} tone="mint" hint={`Creators keep ${creator_share}% of each deal fee`} />
       </div>
 
-      <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50/80 via-white to-brand-50/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50/80 via-slate-50 to-brand-50/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="flex items-start gap-3.5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-pink-600 shadow-sm"><Sparkles className="h-5 w-5" /></span>
           <div>

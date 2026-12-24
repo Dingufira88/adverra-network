@@ -23,7 +23,7 @@ export default function PublisherOverview() {
     return (
       <div>
         <PageHeader title="Publisher overview" subtitle="Loading your properties, traffic and earnings…" />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
         <div className="mt-5 grid gap-5 lg:grid-cols-12"><div className="card skeleton h-[340px] lg:col-span-8" /><div className="card skeleton h-[340px] lg:col-span-4" /></div>
       </div>
     );
@@ -53,7 +53,7 @@ export default function PublisherOverview() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total earnings" value={money(wallet.totalEarned)} icon={Wallet} tone="mint" delta={deltas.revenue} hint={`${money(wallet.available)} available`} />
         <StatCard label="Impressions (30 days)" value={compact(kpis.impressions)} icon={Eye} tone="sky" delta={deltas.impressions} hint={`${kpis.activeSlots} active placements`} />
         <StatCard label="Clicks (30 days)" value={compact(kpis.clicks)} icon={MousePointerClick} tone="amber" delta={deltas.clicks} hint={`${kpis.ctr}% click-through rate`} />

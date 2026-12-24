@@ -37,7 +37,7 @@ export default function AdvertiserOverview() {
     return (
       <div>
         <PageHeader title="Campaign overview" subtitle="Loading your campaigns and results…" />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
         <div className="mt-5 grid gap-5 lg:grid-cols-12"><div className="card skeleton h-[360px] lg:col-span-8" /><div className="card skeleton h-[360px] lg:col-span-4" /></div>
       </div>
     );
@@ -61,7 +61,7 @@ export default function AdvertiserOverview() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total ad spend" value={money(kpis.totalSpend)} icon={Wallet} tone="brand" delta={deltas.spend} hint={`${money(kpis.remaining, 0)} left of ${money(kpis.totalBudget, 0)} budget`} />
         <StatCard label="Impressions" value={compact(kpis.impressions)} icon={Eye} tone="sky" delta={deltas.impressions} hint={`${kpis.ctr}% click-through rate`} />
         <StatCard label="Clicks" value={compact(kpis.clicks)} icon={MousePointerClick} tone="amber" delta={deltas.clicks} hint={`${money(kpis.cpc)} average cost per click`} />

@@ -66,7 +66,7 @@ export default function AdminPayouts() {
         actions={<Button variant="secondary" loading={refreshing} onClick={() => load(true)} icon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>}
       />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Pending payouts" value={money(summary.pendingTotal)} icon={Clock} tone="amber" hint={`${summary.pendingCount} ${summary.pendingCount === 1 ? 'request' : 'requests'} waiting for approval`} />
         <StatCard label="Paid out to date" value={money(summary.paidTotal)} icon={ArrowDownToLine} tone="mint" hint={`${summary.paidCount} completed ${summary.paidCount === 1 ? 'payout' : 'payouts'}`} />
         <StatCard label="Pending requests" value={summary.pendingCount} icon={Wallet} tone="brand" hint="Creator and publisher withdrawals" />

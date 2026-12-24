@@ -197,7 +197,7 @@ export default function CampaignEditor() {
       {isEdit && originalStatus === 'rejected' && rejectionReason && <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900"><strong>Why it was rejected:</strong> {rejectionReason} <span className="block text-[12px] text-amber-700">Fix the issue, then save to resubmit for review.</span></div>}
       {isEdit && originalStatus === 'active' && <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3.5 text-[13px] text-sky-800"><Info className="mt-0.5 h-4 w-4 shrink-0" /><span>This campaign is live. Saving changes updates it immediately.</span></div>}
 
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
           {/* STEP 1 */}
           <Section step="1" title="Campaign basics" desc="Choose what you want to achieve and how you want to pay.">
@@ -307,7 +307,7 @@ export default function CampaignEditor() {
               <div className="mb-3 flex items-center justify-between"><p className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-slate-400">Live ad preview</p><Badge tone="slate">Sponsored</Badge></div>
               <div className="overflow-hidden rounded-2xl bg-ink-900 text-white shadow-card">
                 {hasImage ? (
-                  <div className="relative aspect-[16/8] w-full overflow-hidden bg-slate-800">
+                  <div className="relative aspect-[16/8] w-full overflow-hidden bg-ink-900">
                     <img src={form.creative_url} alt="Ad creative preview" className="h-full w-full object-cover" />
                     {isVideo && <div className="absolute inset-0 grid place-items-center bg-ink-950/20"><span className="grid h-12 w-12 place-items-center rounded-full bg-white text-ink-900 shadow-lg"><Play className="ml-0.5 h-5 w-5" /></span></div>}
                   </div>

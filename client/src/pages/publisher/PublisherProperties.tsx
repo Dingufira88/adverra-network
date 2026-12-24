@@ -85,7 +85,7 @@ export default function PublisherProperties() {
         }
       />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Verified properties" value={verified.length} icon={BadgeCheck} tone="mint" hint={`${pending.length} pending verification`} />
         <StatCard label="Active placements" value={slots} icon={Settings2} tone="brand" hint="Across all verified properties" />
         <StatCard label="Impressions (30 days)" value={compact(properties.reduce((a: number, p: any) => a + p.impressions, 0))} icon={ShieldCheck} tone="sky" hint="Served on verified placements" />

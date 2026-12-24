@@ -93,7 +93,7 @@ export default function PublisherPropertyDetail() {
       <div>
         <div className="skeleton mb-4 h-5 w-36 rounded-full" />
         <div className="card skeleton mb-5 h-[92px]" />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card skeleton h-[136px]" />)}</div>
         <div className="card skeleton mt-5 h-[360px]" />
       </div>
     );
@@ -129,7 +129,7 @@ export default function PublisherPropertyDetail() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Revenue (30 days)" value={money(property.revenue)} icon={Wallet} tone="mint" hint={`${money(property.ecpm)} average eCPM`} />
         <StatCard label="Impressions (30 days)" value={compact(property.impressions)} icon={Eye} tone="sky" hint={`${slots.length} active ${slots.length === 1 ? 'placement' : 'placements'}`} />
         <StatCard label="Clicks (30 days)" value={compact(property.clicks)} icon={MousePointerClick} tone="amber" hint={`${property.ctr}% click-through rate`} />

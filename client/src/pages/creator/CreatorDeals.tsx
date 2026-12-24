@@ -74,7 +74,7 @@ export default function CreatorDeals() {
         actions={<Link to="/creator/opportunities"><Button icon={<Compass className="h-4 w-4" />}>Find opportunities</Button></Link>}
       />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Applications sent" value={applied} icon={Send} tone="blue" hint="Waiting for the brand to reply" />
         <StatCard label="Needs your content" value={accepted} icon={Sparkles} tone="amber" hint="Accepted deals ready to publish" />
         <StatCard label="In brand review" value={inReview} icon={Clock} tone="sky" hint="Content submitted and waiting" />
